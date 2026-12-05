@@ -1,0 +1,7 @@
+{
+  "required": true,
+  "package": "vis.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": ["HeldItemMixin", "LivingEntityMixin", "GameRendererMixin", "OverlayMixin", "HudMixin", "WorldRendererMixin", "DebugRendererMixin", "MouseMixin"],
+  "injectors": { "defaultRequire": 1 }
+}
