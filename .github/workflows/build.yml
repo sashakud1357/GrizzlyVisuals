@@ -1,0 +1,29 @@
+name: build
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+      - name: arrange files
+        run: |
+          if [ -f Vis.java ]; then
+            mkdir -p src/main/java/vis/mixin src/main/java/vis/gui src/main/resources/assets/vis/lang
+            mv *Mixin.java src/main/java/vis/mixin/
+            mv *Screen.java src/main/java/vis/gui/
+            mv *.java src/main/java/vis/
+            mv fabric.mod.json vis.mixins.json src/main/resources/
+            mv en_us.json ru_ru.json src/main/resources/assets/vis/lang/
+          fi
+      - uses: actions/setup-java@v5
+        with:
+          java-version: '25'
+          distribution: 'microsoft'
+      - uses: gradle/actions/setup-gradle@v6
+        with:
+          gradle-version: '9.8.2'
+      - run: gradle build
+      - uses: actions/upload-artifact@v7
+        with:
+          name: mod
+          path: build/libs/*.jar
